@@ -23,8 +23,8 @@ A multi-tenant backend service built with FastAPI and MongoDB that supports crea
 ### 1. Clone the Repository
 
 ```bash
-git clone <repository-url>
-cd organization-management-service
+git clone https://github.com/ajaychovatiya307/Organization-Management-Service.git
+cd Organization-Management-Service
 ```
 
 ### 2. Create Virtual Environment
@@ -211,22 +211,6 @@ Content-Type: application/json
 }
 ```
 
-## 🧪 Running Tests
-
-```bash
-# Run all tests
-pytest
-
-# Run with coverage
-pytest --cov=app tests/
-
-# Run specific test file
-pytest tests/test_organization.py
-
-# Run with verbose output
-pytest -v
-```
-
 ## 📁 Project Structure
 
 ```
@@ -257,16 +241,12 @@ organization-management-service/
 │       ├── __init__.py
 │       ├── security.py            # Security utilities
 │       └── dependencies.py        # FastAPI dependencies
-├── tests/
-│   ├── __init__.py
-│   ├── test_organization.py
-│   └── test_auth.py
 ├── requirements.txt
 ├── .env.example
 ├── .gitignore
 ├── README.md
-├── DESIGN_NOTES.md
-└── architecture_diagram.png
+├── Design Notes.md
+└── Architecture Diagram.png
 ```
 
 ## 🔒 Security Considerations
@@ -276,62 +256,6 @@ organization-management-service/
 3. **Environment Variables**: Sensitive data stored in environment variables
 4. **Input Validation**: Pydantic schemas validate all inputs
 5. **CORS**: Configure allowed origins in production
-
-## 🚀 Deployment
-
-### Using Docker
-
-Create a `Dockerfile`:
-```dockerfile
-FROM python:3.9-slim
-
-WORKDIR /app
-
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY . .
-
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
-```
-
-Build and run:
-```bash
-docker build -t org-management-service .
-docker run -p 8000:8000 --env-file .env org-management-service
-```
-
-### Using Docker Compose
-
-Create `docker-compose.yml`:
-```yaml
-version: '3.8'
-
-services:
-  mongodb:
-    image: mongo:latest
-    ports:
-      - "27017:27017"
-    volumes:
-      - mongodb_data:/data/db
-
-  app:
-    build: .
-    ports:
-      - "8000:8000"
-    environment:
-      - MONGODB_URL=mongodb://mongodb:27017
-    depends_on:
-      - mongodb
-
-volumes:
-  mongodb_data:
-```
-
-Run:
-```bash
-docker-compose up
-```
 
 ## 📊 Database Schema
 
@@ -364,25 +288,9 @@ docker-compose up
 
 Each organization gets a collection named `org_<organization_name>` for storing organization-specific data.
 
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new functionality
-5. Submit a pull request
-
-## 📝 License
-
-This project is licensed under the MIT License.
-
 ## 👥 Authors
 
-- Your Name - Backend Intern Assignment
-
-## 📞 Support
-
-For questions or issues, please open an issue on GitHub.
+- Ajay Chovatiya - Backend Intern Assignment
 
 ## 🔗 Additional Resources
 
